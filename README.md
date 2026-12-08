@@ -35,7 +35,8 @@ flowchart LR
     Judge -- "전사·상태" --> App
     Judge -- "부를 일" --> DB[("이벤트 저장<br/>PostgreSQL")]
     Judge -- "트리거" --> Harness["하네스<br/>(응답 생성)"]
-    Harness -- "선톡" --> App
+    Harness -- "선톡<br/>(MCP send_chat)" --> Chat["채팅 서버"]
+    Chat -- "WebSocket" --> App
 ```
 
 대회 이후 개인 작업으로 이어서 개선한 것:
